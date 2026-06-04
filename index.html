@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Video Compression</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Web Video Compression</h1>
+        <p class="subtitle">
+          Compress videos entirely in your browser with FFmpeg.wasm. Nothing is uploaded.
+        </p>
+      </header>
+
+      <section id="loader" class="card">
+        <p id="loader-status">Loading FFmpeg core…</p>
+        <progress id="loader-progress" max="100" value="0"></progress>
+      </section>
+
+      <section id="picker" class="card hidden">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="video/*" hidden />
+          <strong>Click to choose a video</strong>
+          <span>or drag &amp; drop here (mp4, mov, webm, mkv…)</span>
+        </label>
+      </section>
+
+      <section id="controls" class="card hidden">
+        <div class="row">
+          <label for="crf">
+            Quality (CRF): <span id="crf-value">28</span>
+            <small>lower = better quality, larger file</small>
+          </label>
+          <input type="range" id="crf" min="18" max="40" value="28" />
+        </div>
+        <div class="row">
+          <label for="preset">Preset</label>
+          <select id="preset">
+            <option value="ultrafast">ultrafast (largest, fastest)</option>
+            <option value="superfast">superfast</option>
+            <option value="veryfast" selected>veryfast</option>
+            <option value="faster">faster</option>
+            <option value="fast">fast</option>
+            <option value="medium">medium (smaller, slower)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="scale">Resolution</label>
+          <select id="scale">
+            <option value="0">Keep original</option>
+            <option value="1080">1080p</option>
+            <option value="720" selected>720p</option>
+            <option value="480">480p</option>
+            <option value="360">360p</option>
+          </select>
+        </div>
+        <button id="compress-btn" class="primary">Compress Video</button>
+      </section>
+
+      <section id="progress-card" class="card hidden">
+        <p id="progress-status">Starting…</p>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </section>
+
+      <section id="result" class="card hidden">
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Original</span>
+            <span class="value" id="size-original">—</span>
+          </div>
+          <div class="stat">
+            <span class="label">Compressed</span>
+            <span class="value" id="size-compressed">—</span>
+          </div>
+          <div class="stat">
+            <span class="label">Saved</span>
+            <span class="value" id="size-saved">—</span>
+          </div>
+        </div>
+
+        <div class="videos">
+          <div>
+            <h3>Original</h3>
+            <video id="video-original" controls></video>
+          </div>
+          <div>
+            <h3>Compressed</h3>
+            <video id="video-compressed" controls></video>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a id="download-link" class="primary" download="compressed.mp4">Download Compressed Video</a>
+          <button id="reset-btn" class="secondary">Compress Another</button>
+        </div>
+      </section>
+
+      <footer>
+        <small>
+          Powered by <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">FFmpeg.wasm</a>.
+          Inspired by <a href="https://github.com/addyosmani/video-compress" target="_blank" rel="noopener">addyosmani/video-compress</a>.
+        </small>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
